@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.JList;
 import javax.swing.UIManager;
+import javax.swing.JLabel;
 
 public class GUI extends JFrame
 {
@@ -21,6 +22,8 @@ public class GUI extends JFrame
 	private JComboBox comboBoxDarkmode;
 	private JList listBoxHandlanger;
 	private JList listBoxBosse;
+	private JLabel lblBosse;
+	private JLabel lblHandlanger;
 
 	public GUI(Controller controller)
 	{
@@ -40,6 +43,8 @@ public class GUI extends JFrame
 		contentPane.add(getComboBoxDarkmode());
 		contentPane.add(getListBoxHandlanger());
 		contentPane.add(getListBoxBosse());
+		contentPane.add(getLblBosse());
+		contentPane.add(getLblHandlanger());
 
 		setVisible(true);
 	}
@@ -82,8 +87,22 @@ public class GUI extends JFrame
 		if (listBoxBosse == null) {
 			listBoxBosse = new JList();
 			listBoxBosse.setBorder(UIManager.getBorder("List.focusCellHighlightBorder"));
-			listBoxBosse.setBounds(23, 235, 323, 315);
+			listBoxBosse.setBounds(23, 275, 330, 280);
 		}
 		return listBoxBosse;
+	}
+	private JLabel getLblBosse() {
+		if (lblBosse == null) {
+			lblBosse = new JLabel("Bosse:");
+			lblBosse.setBounds(23, 250, 46, 14);
+		}
+		return lblBosse;
+	}
+	private JLabel getLblHandlanger() {
+		if (lblHandlanger == null) {
+			lblHandlanger = new JLabel("Handlanger:");
+			lblHandlanger.setBounds(23, 15, 100, 14);
+		}
+		return lblHandlanger;
 	}
 }
