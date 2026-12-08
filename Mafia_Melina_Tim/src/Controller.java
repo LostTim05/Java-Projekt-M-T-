@@ -33,7 +33,7 @@ public class Controller
 	
 	public void aktualisieren()
 	{
-		//warum²
+		//warum² foo
 	}
 	
 	public void setzeModels()
