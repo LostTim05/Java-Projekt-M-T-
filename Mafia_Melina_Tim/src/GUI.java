@@ -8,6 +8,8 @@ import javax.swing.JEditorPane;
 import javax.swing.JComboBox;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.JList;
+import javax.swing.UIManager;
 
 public class GUI extends JFrame
 {
@@ -17,6 +19,8 @@ public class GUI extends JFrame
 
 	private Controller controller;
 	private JComboBox comboBoxDarkmode;
+	private JList listBoxHandlanger;
+	private JList listBoxBosse;
 
 	public GUI(Controller controller)
 	{
@@ -34,6 +38,8 @@ public class GUI extends JFrame
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		contentPane.add(getComboBoxDarkmode());
+		contentPane.add(getListBoxHandlanger());
+		contentPane.add(getListBoxBosse());
 
 		setVisible(true);
 	}
@@ -41,23 +47,43 @@ public class GUI extends JFrame
 	protected JComboBox getComboBoxDarkmode()
 	{
 		if (comboBoxDarkmode == null) {
-			comboBoxDarkmode = new JComboBox();			
+			comboBoxDarkmode = new JComboBox();
 			comboBoxDarkmode.addActionListener(new ActionListener()
 			{
 				public void actionPerformed(ActionEvent e)
 				{
-					if(comboBoxDarkmode.getSelectedItem().equals("Dunkel") == true)
+					if (comboBoxDarkmode.getSelectedItem().equals("Dunkel") == true) 
 					{
 						contentPane.setBackground(Color.black);
 					}
-					else if(comboBoxDarkmode.getSelectedItem().equals("Hell") == true)
+					else if (comboBoxDarkmode.getSelectedItem().equals("Hell") == true) 
 					{
 						contentPane.setBackground(Color.WHITE);
 					}
 				}
 			});
-			comboBoxDarkmode.setBounds(794, 11, 80, 22);
+			comboBoxDarkmode.setBounds(741, 11, 133, 22);
 		}
 		return comboBoxDarkmode;
+	}
+
+	protected JList getListBoxHandlanger()
+	{
+		if (listBoxHandlanger == null) {
+			listBoxHandlanger = new JList();
+			listBoxHandlanger.setBorder(UIManager.getBorder("List.focusCellHighlightBorder"));
+			listBoxHandlanger.setBounds(23, 44, 850, 180);
+		}
+		return listBoxHandlanger;
+	}
+
+	protected JList getListBoxBosse()
+	{
+		if (listBoxBosse == null) {
+			listBoxBosse = new JList();
+			listBoxBosse.setBorder(UIManager.getBorder("List.focusCellHighlightBorder"));
+			listBoxBosse.setBounds(23, 235, 323, 315);
+		}
+		return listBoxBosse;
 	}
 }

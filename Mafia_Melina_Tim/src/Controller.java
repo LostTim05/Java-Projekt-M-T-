@@ -19,6 +19,9 @@ public class Controller
 {
 	private DefaultComboBoxModel<String> darkmodeBox = new DefaultComboBoxModel();
 	
+	private DefaultListModel<Handlanger> handlangerListBox = new DefaultListModel();
+	private DefaultListModel<Boss> bossListBox = new DefaultListModel();
+	
 	private GUI gui;
 	
 	public Controller()
@@ -30,16 +33,16 @@ public class Controller
 	
 	public void aktualisieren()
 	{
-		
 	}
 	
 	public void setzeModels()
 	{
 		gui.getComboBoxDarkmode().setModel(darkmodeBox);
 		
-		System.out.println(gui.getComboBoxDarkmode().getBackground());
-		
 		darkmodeBox.addElement("Hell");
 		darkmodeBox.addElement("Dunkel");
+		
+		gui.getListBoxHandlanger().setModel(handlangerListBox);
+		gui.getListBoxBosse().setModel(bossListBox);
 	}
 }
