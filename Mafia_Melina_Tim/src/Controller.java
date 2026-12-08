@@ -17,10 +17,29 @@ import javax.swing.JFileChooser;
 
 public class Controller
 {
+	private DefaultComboBoxModel<String> darkmodeBox = new DefaultComboBoxModel();
+	
 	private GUI gui;
 	
 	public Controller()
 	{
 		this.gui = new GUI(this);
+		
+		setzeModels();
+	}
+	
+	public void aktualisieren()
+	{
+		
+	}
+	
+	public void setzeModels()
+	{
+		gui.getComboBoxDarkmode().setModel(darkmodeBox);
+		
+		System.out.println(gui.getComboBoxDarkmode().getBackground());
+		
+		darkmodeBox.addElement("Hell");
+		darkmodeBox.addElement("Dunkel");
 	}
 }
