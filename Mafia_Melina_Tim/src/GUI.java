@@ -13,7 +13,7 @@ import javax.swing.UIManager;
 
 public class GUI extends JFrame
 {
-
+	//warum
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 
