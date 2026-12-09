@@ -1,21 +1,23 @@
+import java.util.ArrayList;
 
-public class Boss extends Handlanger
+public class Boss extends Figur
 {
-	private int lootpot;
+	private ArrayList<Item> itemList = new ArrayList();
 
-	public Boss(String name, int hp, int defense, int damage, int maxHp, String seltenheit, int inventar, int lootpot)
+	public Boss(String name, int hp, int defense, int damage, int maxHp, ArrayList<Item> inventarList,
+			ArrayList<Item> itemList)
 	{
-		super(name, hp, defense, damage, maxHp, seltenheit, inventar);
-		this.lootpot = lootpot;
+		super(name, hp, defense, damage, maxHp, inventarList);
+		this.itemList = itemList;
 	}
 
-	public int getLootpot()
+	public ArrayList<Item> getItemList()
 	{
-		return lootpot;
+		return itemList;
 	}
 
-	public void setLootpot(int lootpot)
+	public void setItemList(ArrayList<Item> itemList)
 	{
-		this.lootpot = lootpot;
+		this.itemList = itemList;
 	}
 }
