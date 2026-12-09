@@ -5,16 +5,18 @@ public class Handlanger
 	private int hp;
 	private int defense;
 	private int damage;
+	private int maxHp;
 	private String seltenheit;
 	private int inventar;
 	
-	public Handlanger(String name, int hp, int defense, int damage, String seltenheit, int inventar)
+	public Handlanger(String name, int hp, int defense, int damage, int maxHp, String seltenheit, int inventar)
 	{
 		super();
 		this.name = name;
 		this.hp = hp;
 		this.defense = defense;
 		this.damage = damage;
+		this.maxHp = maxHp;
 		this.seltenheit = seltenheit;
 		this.inventar = inventar;
 	}
@@ -57,6 +59,16 @@ public class Handlanger
 	public void setDamage(int damage)
 	{
 		this.damage = damage;
+	}
+
+	public int getMaxHp()
+	{
+		return maxHp;
+	}
+
+	public void setMaxHp(int maxHp)
+	{
+		this.maxHp = maxHp;
 	}
 
 	public String getSeltenheit()
