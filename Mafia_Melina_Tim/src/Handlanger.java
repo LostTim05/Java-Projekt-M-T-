@@ -8,7 +8,7 @@ public abstract class Handlanger
 	private int maxHp;
 	private String seltenheit;
 	private int inventar;
-	
+
 	public Handlanger(String name, int hp, int defense, int damage, int maxHp, String seltenheit, int inventar)
 	{
 		super();
