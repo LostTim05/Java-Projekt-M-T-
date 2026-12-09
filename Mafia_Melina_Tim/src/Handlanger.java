@@ -1,5 +1,5 @@
 
-public class Handlanger
+public abstract class Handlanger
 {
 	private String name;
 	private int hp;

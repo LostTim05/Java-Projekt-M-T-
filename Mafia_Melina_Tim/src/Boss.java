@@ -1,60 +1,12 @@
 
-public class Boss
+public class Boss extends Handlanger
 {
-	private String name;
-	private int hp;
-	private int defense;
-	private int damage;
 	private int lootpot;
-	
-	public Boss(String name, int hp, int defense, int damage, int lootpot)
+
+	public Boss(String name, int hp, int defense, int damage, int maxHp, String seltenheit, int inventar, int lootpot)
 	{
-		super();
-		this.name = name;
-		this.hp = hp;
-		this.defense = defense;
-		this.damage = damage;
+		super(name, hp, defense, damage, maxHp, seltenheit, inventar);
 		this.lootpot = lootpot;
-	}
-
-	public String getName()
-	{
-		return name;
-	}
-
-	public void setName(String name)
-	{
-		this.name = name;
-	}
-
-	public int getHp()
-	{
-		return hp;
-	}
-
-	public void setHp(int hp)
-	{
-		this.hp = hp;
-	}
-
-	public int getDefense()
-	{
-		return defense;
-	}
-
-	public void setDefense(int defense)
-	{
-		this.defense = defense;
-	}
-
-	public int getDamage()
-	{
-		return damage;
-	}
-
-	public void setDamage(int damage)
-	{
-		this.damage = damage;
 	}
 
 	public int getLootpot()
@@ -65,11 +17,5 @@ public class Boss
 	public void setLootpot(int lootpot)
 	{
 		this.lootpot = lootpot;
-	}
-
-	@Override
-	public String toString()
-	{
-		return name;
 	}
 }
