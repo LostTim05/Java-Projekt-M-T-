@@ -26,14 +26,16 @@ public class Controller
 	private ArrayList<Boss> bossList = new ArrayList();
 	
 	private GUI gui;
+	private HandlangerÜbersicht hü;
 	
 	public Controller()
 	{
 		this.gui = new GUI(this);
+		this.hü = new HandlangerÜbersicht(this);
 		
 		setzeModels();
 		
-		handlangerList.add(new Handlanger("Tim", 100, 100, 100, "Selten", 3));
+		handlangerList.add(new Handlanger("Tim", 100, 100, 100, 100, "Selten", 3));
 		
 		aktualisieren();
 	}
@@ -58,7 +60,23 @@ public class Controller
 		darkmodeBox.addElement("Hell");
 		darkmodeBox.addElement("Dunkel");
 		
-		gui.getListBoxHandlanger().setModel(handlangerListBox);
 		gui.getListBoxBosse().setModel(bossListBox);
+
+		hü.getListHandlanger().setModel(handlangerListBox);
+	}
+	
+	public void HandlangerÜbersichtÖffnen()
+	{
+		hü.setVisible(true);
+	}
+	
+	public void HandlangerAnzeigen(Handlanger h)
+	{
+		hü.getTextFieldName().setText(h.getName());
+		
+		hü.getLblSeltenheit().setText(h.getSeltenheit());
+		
+		hü.getTextFieldHP().setText(String.valueOf(h.getHp()));
+		hü.getTextFieldMaxHP().setText(String.valueOf(h.getMaxHp()));
 	}
 }
