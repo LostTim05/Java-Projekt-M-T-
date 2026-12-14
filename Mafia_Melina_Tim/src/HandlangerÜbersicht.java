@@ -12,6 +12,8 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.SwingConstants;
 import javax.swing.text.html.ImageView;
 import javax.swing.text.Element;
+import java.awt.Toolkit;
+import javax.swing.ImageIcon;
 
 public class HandlangerÜbersicht extends JFrame
 {
@@ -26,7 +28,7 @@ public class HandlangerÜbersicht extends JFrame
 	private JTextField textFieldMaxHP;
 	private JLabel lblBackslash;
 	private JLabel lblSeltenheit;
-	private JFrame frame;
+	private JLabel lblBild;
 
 	public HandlangerÜbersicht(Controller controller)
 	{
@@ -49,7 +51,7 @@ public class HandlangerÜbersicht extends JFrame
 		contentPane.add(getTextFieldMaxHP());
 		contentPane.add(getLblBackslash());
 		contentPane.add(getLblSeltenheit());
-		contentPane.add(getFrame());
+		contentPane.add(getLblBild());
 
 		setVisible(false);
 	}
@@ -119,11 +121,12 @@ public class HandlangerÜbersicht extends JFrame
 		}
 		return lblSeltenheit;
 	}
-	protected JFrame getFrame() {
-		if (frame == null) {
-			frame = new JFrame();
-			frame.setBounds(195, 126, 200, 102);
+	protected JLabel getLblBild() {
+		if (lblBild == null) {
+			lblBild = new JLabel("New label");
+			lblBild.setIcon(new ImageIcon("H:\\Twitch-Logo.png"));
+			lblBild.setBounds(200, 39, 100, 100);
 		}
-		return frame;
+		return lblBild;
 	}
 }

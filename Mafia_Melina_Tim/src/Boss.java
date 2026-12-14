@@ -4,10 +4,9 @@ public class Boss extends Figur
 {
 	private ArrayList<Item> itemList = new ArrayList();
 
-	public Boss(String name, int hp, int defense, int damage, int maxHp, ArrayList<Item> inventarList,
-			ArrayList<Item> itemList)
+	public Boss(String name, String bild, int hp, int defense, int damage, int maxHp, ArrayList<Item> inventarList)
 	{
-		super(name, hp, defense, damage, maxHp, inventarList);
+		super(name, bild, hp, defense, damage, maxHp);
 		this.itemList = itemList;
 	}
 

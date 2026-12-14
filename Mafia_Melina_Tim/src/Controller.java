@@ -4,10 +4,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Scanner;
+import java.awt.Image;
 import java.io.*;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -35,7 +37,7 @@ public class Controller
 		
 		setzeModels();
 		
-		handlangerList.add(new Handlanger("Tim", 100, 100, 100, 100, "Selten", 3));
+		handlangerList.add(new Handlanger("Tim", "H:\\Twitch-Logo.png", 100, 100, 100, 100, "Selten"));
 		
 		aktualisieren();
 	}
@@ -55,6 +57,11 @@ public class Controller
 	
 	public void setzeModels()
 	{
+		ImageIcon test1 = new ImageIcon("H:\\Twitch-Logo.png");
+		Image test2 = test1.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+		
+		hü.getLblBild().setIcon(new ImageIcon(test2));
+		
 		gui.getComboBoxDarkmode().setModel(darkmodeBox);
 		
 		darkmodeBox.addElement("Hell");
@@ -79,6 +86,6 @@ public class Controller
 		hü.getTextFieldHP().setText(String.valueOf(h.getHp()));
 		hü.getTextFieldMaxHP().setText(String.valueOf(h.getMaxHp()));
 		
-		hü.getFrame().setIconImage(null);
+		//hü.getFrame().setIconImage(getI);
 	}
 }

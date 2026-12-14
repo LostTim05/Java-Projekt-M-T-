@@ -3,16 +3,18 @@ import java.util.ArrayList;
 public abstract class Figur
 {
 	protected String name;
+	protected String bild;
 	protected int hp;
 	protected int defense;
 	protected int damage;
 	protected int maxHp;
 	protected ArrayList<Item> inventarList = new ArrayList();
 
-	public Figur(String name, int hp, int defense, int damage, int maxHp, ArrayList<Item> inventarList)
+	public Figur(String name, String bild, int hp, int defense, int damage, int maxHp)
 	{
 		super();
 		this.name = name;
+		this.bild = bild;
 		this.hp = hp;
 		this.defense = defense;
 		this.damage = damage;
@@ -28,6 +30,16 @@ public abstract class Figur
 	public void setName(String name)
 	{
 		this.name = name;
+	}
+	
+	public String getBild()
+	{
+		return bild;
+	}
+
+	public void setBild(String bild)
+	{
+		this.bild = bild;
 	}
 
 	public int getHp()
