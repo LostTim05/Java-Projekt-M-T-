@@ -26,7 +26,7 @@ public class HandlangerÜbersicht extends JFrame
 	private JTextField textFieldMaxHP;
 	private JLabel lblBackslash;
 	private JLabel lblSeltenheit;
-	private ImageView imageView;
+	private JFrame frame;
 
 	public HandlangerÜbersicht(Controller controller)
 	{
@@ -49,6 +49,7 @@ public class HandlangerÜbersicht extends JFrame
 		contentPane.add(getTextFieldMaxHP());
 		contentPane.add(getLblBackslash());
 		contentPane.add(getLblSeltenheit());
+		contentPane.add(getFrame());
 
 		setVisible(false);
 	}
@@ -118,14 +119,11 @@ public class HandlangerÜbersicht extends JFrame
 		}
 		return lblSeltenheit;
 	}
-	
-	/**
-	 * @wbp.nonvisual location=218,88
-	 */
-	protected ImageView getImageView() {
-		if (imageView == null) {
-			imageView = new ImageView((Element) null);
+	protected JFrame getFrame() {
+		if (frame == null) {
+			frame = new JFrame();
+			frame.setBounds(195, 126, 200, 102);
 		}
-		return imageView;
+		return frame;
 	}
 }

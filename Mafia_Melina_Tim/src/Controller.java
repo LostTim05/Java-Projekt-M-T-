@@ -78,5 +78,7 @@ public class Controller
 		
 		hü.getTextFieldHP().setText(String.valueOf(h.getHp()));
 		hü.getTextFieldMaxHP().setText(String.valueOf(h.getMaxHp()));
+		
+		hü.getFrame().setIconImage(null);
 	}
 }
