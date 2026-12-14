@@ -10,6 +10,8 @@ import javax.swing.JLabel;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.SwingConstants;
+import javax.swing.text.html.ImageView;
+import javax.swing.text.Element;
 
 public class HandlangerÜbersicht extends JFrame
 {
@@ -24,6 +26,7 @@ public class HandlangerÜbersicht extends JFrame
 	private JTextField textFieldMaxHP;
 	private JLabel lblBackslash;
 	private JLabel lblSeltenheit;
+	private ImageView imageView;
 
 	public HandlangerÜbersicht(Controller controller)
 	{
@@ -82,7 +85,7 @@ public class HandlangerÜbersicht extends JFrame
 	{
 		if (textFieldHP == null) {
 			textFieldHP = new JTextField();
-			textFieldHP.setBounds(190, 62, 110, 20);
+			textFieldHP.setBounds(333, 62, 35, 20);
 			textFieldHP.setColumns(10);
 		}
 		return textFieldHP;
@@ -92,7 +95,7 @@ public class HandlangerÜbersicht extends JFrame
 	{
 		if (textFieldMaxHP == null) {
 			textFieldMaxHP = new JTextField();
-			textFieldMaxHP.setBounds(314, 62, 110, 20);
+			textFieldMaxHP.setBounds(389, 62, 35, 20);
 			textFieldMaxHP.setColumns(10);
 		}
 		return textFieldMaxHP;
@@ -102,7 +105,7 @@ public class HandlangerÜbersicht extends JFrame
 	{
 		if (lblBackslash == null) {
 			lblBackslash = new JLabel("/");
-			lblBackslash.setBounds(304, 65, 46, 14);
+			lblBackslash.setBounds(378, 65, 35, 14);
 		}
 		return lblBackslash;
 	}
@@ -111,8 +114,18 @@ public class HandlangerÜbersicht extends JFrame
 	{
 		if (lblSeltenheit == null) {
 			lblSeltenheit = new JLabel("");
-			lblSeltenheit.setBounds(275, 37, 46, 14);
+			lblSeltenheit.setBounds(349, 37, 46, 14);
 		}
 		return lblSeltenheit;
+	}
+	
+	/**
+	 * @wbp.nonvisual location=218,88
+	 */
+	protected ImageView getImageView() {
+		if (imageView == null) {
+			imageView = new ImageView((Element) null);
+		}
+		return imageView;
 	}
 }
