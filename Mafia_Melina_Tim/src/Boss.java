@@ -2,21 +2,45 @@ import java.util.ArrayList;
 
 public class Boss extends Figur
 {
-	private ArrayList<Item> itemList = new ArrayList();
+	private int level;
+	private String team;
+	private String item;
 
-	public Boss(String name, String bild, int hp, int defense, int damage, int maxHp, ArrayList<Item> inventarList)
+	public Boss(int level, String team, String name, String bild, int hp, int defense, int damage, int maxHp, String item)
 	{
+		this.level = level;
+		this.team = team;
 		super(name, bild, hp, defense, damage, maxHp);
-		this.itemList = itemList;
+		this.item = item;
 	}
 
-	public ArrayList<Item> getItemList()
+	public int getLevel()
 	{
-		return itemList;
+		return level;
 	}
 
-	public void setItemList(ArrayList<Item> itemList)
+	public void setLevel(int level)
 	{
-		this.itemList = itemList;
+		this.level = level;
+	}
+
+	public String getTeam()
+	{
+		return team;
+	}
+
+	public void setTeam(String team)
+	{
+		this.team = team;
+	}
+
+	public String getItem()
+	{
+		return item;
+	}
+
+	public void setItem(String item)
+	{
+		this.item = item;
 	}
 }
