@@ -1,12 +1,18 @@
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
 
 public class Handlanger
 {
 	private String name;
+	private String seltenheit;
 	private int hp;
 	private int defense;
 	private int damage;
-	private String seltenheit;
 	private int inventar;
+
+	private BufferedImage image = null;
 	
 	public Handlanger(String name, int hp, int defense, int damage, String seltenheit, int inventar)
 	{
