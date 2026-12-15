@@ -8,7 +8,6 @@ public abstract class Figur
 	protected int defense;
 	protected int damage;
 	protected int maxHp;
-	protected ArrayList<Item> inventarList = new ArrayList();
 
 	public Figur(String name, String bild, int hp, int defense, int damage, int maxHp)
 	{
@@ -19,7 +18,6 @@ public abstract class Figur
 		this.defense = defense;
 		this.damage = damage;
 		this.maxHp = maxHp;
-		this.inventarList = inventarList;
 	}
 
 	public String getName()
@@ -80,16 +78,6 @@ public abstract class Figur
 	public void setMaxHp(int maxHp)
 	{
 		this.maxHp = maxHp;
-	}
-
-	public ArrayList<Item> getInventarList()
-	{
-		return inventarList;
-	}
-
-	public void setInventarList(ArrayList<Item> inventarList)
-	{
-		this.inventarList = inventarList;
 	}
 
 	@Override

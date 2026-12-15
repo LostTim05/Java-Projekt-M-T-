@@ -3,22 +3,32 @@ import java.util.ArrayList;
 public class Boss extends Figur
 {
 	private int level;
-	private ArrayList<Item> itemList = new ArrayList();
+	private String item;
 
-	public Boss(int level, String name, String bild, int hp, int defense, int damage, int maxHp, ArrayList<Item> inventarList)
+	public Boss(int level, String name, String bild, int hp, int defense, int damage, int maxHp, String item)
 	{
 		this.level = level;
 		super(name, bild, hp, defense, damage, maxHp);
-		this.itemList = itemList;
+		this.item = item;
 	}
 
-	public ArrayList<Item> getItemList()
+	public int getLevel()
 	{
-		return itemList;
+		return level;
 	}
 
-	public void setItemList(ArrayList<Item> itemList)
+	public void setLevel(int level)
 	{
-		this.itemList = itemList;
+		this.level = level;
+	}
+
+	public String getItem()
+	{
+		return item;
+	}
+
+	public void setItem(String item)
+	{
+		this.item = item;
 	}
 }
