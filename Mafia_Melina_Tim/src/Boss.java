@@ -1,75 +1,46 @@
+import java.util.ArrayList;
 
-public class Boss
+public class Boss extends Figur
 {
-	private String name;
-	private int hp;
-	private int defense;
-	private int damage;
-	private int lootpot;
-	
-	public Boss(String name, int hp, int defense, int damage, int lootpot)
+	private int level;
+	private String team;
+	private String item;
+
+	public Boss(int level, String team, String name, String bild, int hp, int defense, int damage, int maxHp, String item)
 	{
-		super();
-		this.name = name;
-		this.hp = hp;
-		this.defense = defense;
-		this.damage = damage;
-		this.lootpot = lootpot;
+		this.level = level;
+		this.team = team;
+		super(name, bild, hp, defense, damage, maxHp);
+		this.item = item;
 	}
 
-	public String getName()
+	public int getLevel()
 	{
-		return name;
+		return level;
 	}
 
-	public void setName(String name)
+	public void setLevel(int level)
 	{
-		this.name = name;
+		this.level = level;
 	}
 
-	public int getHp()
+	public String getTeam()
 	{
-		return hp;
+		return team;
 	}
 
-	public void setHp(int hp)
+	public void setTeam(String team)
 	{
-		this.hp = hp;
+		this.team = team;
 	}
 
-	public int getDefense()
+	public String getItem()
 	{
-		return defense;
+		return item;
 	}
 
-	public void setDefense(int defense)
+	public void setItem(String item)
 	{
-		this.defense = defense;
-	}
-
-	public int getDamage()
-	{
-		return damage;
-	}
-
-	public void setDamage(int damage)
-	{
-		this.damage = damage;
-	}
-
-	public int getLootpot()
-	{
-		return lootpot;
-	}
-
-	public void setLootpot(int lootpot)
-	{
-		this.lootpot = lootpot;
-	}
-
-	@Override
-	public String toString()
-	{
-		return name;
+		this.item = item;
 	}
 }

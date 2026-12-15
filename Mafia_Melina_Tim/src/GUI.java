@@ -11,19 +11,19 @@ import java.awt.event.ActionEvent;
 import javax.swing.JList;
 import javax.swing.UIManager;
 import javax.swing.JLabel;
+import javax.swing.JButton;
 
 public class GUI extends JFrame
 {
-	//warum
+	// warum
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 
 	private Controller controller;
 	private JComboBox comboBoxDarkmode;
-	private JList listBoxHandlanger;
 	private JList listBoxBosse;
 	private JLabel lblBosse;
-	private JLabel lblHandlanger;
+	private JButton btnHandlangerÖffnen;
 
 	public GUI(Controller controller)
 	{
@@ -41,10 +41,9 @@ public class GUI extends JFrame
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		contentPane.add(getComboBoxDarkmode());
-		contentPane.add(getListBoxHandlanger());
 		contentPane.add(getListBoxBosse());
 		contentPane.add(getLblBosse());
-		contentPane.add(getLblHandlanger());
+		contentPane.add(getBtnHandlangerÖffnen());
 
 		setVisible(true);
 	}
@@ -57,12 +56,9 @@ public class GUI extends JFrame
 			{
 				public void actionPerformed(ActionEvent e)
 				{
-					if (comboBoxDarkmode.getSelectedItem().equals("Dunkel") == true) 
-					{
+					if (comboBoxDarkmode.getSelectedItem().equals("Dunkel") == true) {
 						contentPane.setBackground(Color.black);
-					}
-					else if (comboBoxDarkmode.getSelectedItem().equals("Hell") == true) 
-					{
+					} else if (comboBoxDarkmode.getSelectedItem().equals("Hell") == true) {
 						contentPane.setBackground(Color.WHITE);
 					}
 				}
@@ -70,16 +66,6 @@ public class GUI extends JFrame
 			comboBoxDarkmode.setBounds(741, 11, 133, 22);
 		}
 		return comboBoxDarkmode;
-	}
-
-	protected JList getListBoxHandlanger()
-	{
-		if (listBoxHandlanger == null) {
-			listBoxHandlanger = new JList();
-			listBoxHandlanger.setBorder(UIManager.getBorder("List.focusCellHighlightBorder"));
-			listBoxHandlanger.setBounds(23, 44, 850, 180);
-		}
-		return listBoxHandlanger;
 	}
 
 	protected JList getListBoxBosse()
@@ -91,18 +77,30 @@ public class GUI extends JFrame
 		}
 		return listBoxBosse;
 	}
-	private JLabel getLblBosse() {
+
+	private JLabel getLblBosse()
+	{
 		if (lblBosse == null) {
 			lblBosse = new JLabel("Bosse:");
 			lblBosse.setBounds(23, 250, 46, 14);
 		}
 		return lblBosse;
 	}
-	private JLabel getLblHandlanger() {
-		if (lblHandlanger == null) {
-			lblHandlanger = new JLabel("Handlanger:");
-			lblHandlanger.setBounds(23, 15, 100, 14);
+
+	protected JButton getBtnHandlangerÖffnen()
+	{
+		if (btnHandlangerÖffnen == null) {
+			btnHandlangerÖffnen = new JButton(
+					"<html>\r\nHandlanger-Übersicht<br>\r\n<center>öffnen</center>\r\n</html>");
+			btnHandlangerÖffnen.addActionListener(new ActionListener()
+			{
+				public void actionPerformed(ActionEvent e)
+				{
+					controller.HandlangerÜbersichtÖffnen();
+				}
+			});
+			btnHandlangerÖffnen.setBounds(23, 11, 200, 70);
 		}
-		return lblHandlanger;
+		return btnHandlangerÖffnen;
 	}
 }
