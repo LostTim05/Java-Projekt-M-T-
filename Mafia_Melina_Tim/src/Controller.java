@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Scanner;
+import java.awt.Color;
 import java.awt.Image;
 import java.io.*;
 
@@ -37,7 +38,13 @@ public class Controller
 		
 		setzeModels();
 		
-		handlangerList.add(new Handlanger("Tim", "H:\\Twitch-Logo.png", 100, 100, 100, 100, "Selten"));
+		handlangerList.add(new Handlanger("Herr Mark", "H:\\Twitch-Logo.png", 100, 100, 100, 100, 0));
+		handlangerList.add(new Handlanger("Herr Wolf", "H:\\Twitch-Logo.png", 76, 10, 20, 125, 1));
+		handlangerList.add(new Handlanger("Tim", "H:\\Twitch-Logo.png", 150, 20, 25, 150, 2));
+		handlangerList.add(new Handlanger("Frau Schätzlein", "H:\\Twitch-Logo.png", 100, 100, 100, 100, 3));
+		handlangerList.add(new Handlanger("Herr Wirthmann", "H:\\Twitch-Logo.png", 100, 100, 100, 100, 4));
+		handlangerList.add(new Handlanger("Herr Plonka", "H:\\Twitch-Logo.png", 100, 100, 100, 100, 5));
+		handlangerList.add(new Handlanger("Melina", "H:\\Twitch-Logo.png", 100, 100, 100, 100, 6));
 		
 		aktualisieren();
 	}
@@ -57,11 +64,6 @@ public class Controller
 	
 	public void setzeModels()
 	{
-		ImageIcon test1 = new ImageIcon("H:\\Twitch-Logo.png");
-		Image test2 = test1.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-		
-		hü.getLblBild().setIcon(new ImageIcon(test2));
-		
 		gui.getComboBoxDarkmode().setModel(darkmodeBox);
 		
 		darkmodeBox.addElement("Hell");
@@ -79,13 +81,54 @@ public class Controller
 	
 	public void HandlangerAnzeigen(Handlanger h)
 	{
+		ImageIcon bild = new ImageIcon(h.bild);
+		Image profilBild = bild.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+		
 		hü.getTextFieldName().setText(h.getName());
 		
-		hü.getLblSeltenheit().setText(h.getSeltenheit());
+		SeltenheitSetzen(h.getSeltenheit());
 		
-		hü.getTextFieldHP().setText(String.valueOf(h.getHp()));
-		hü.getTextFieldMaxHP().setText(String.valueOf(h.getMaxHp()));
+		hü.getProgressBar().setMaximum(h.getMaxHp());
+		hü.getProgressBar().setValue(h.getHp());
+		hü.getLblHP().setText(String.valueOf(h.getHp()));
+		hü.getLblMaxHP().setText(String.valueOf(h.getMaxHp()));
 		
-		//hü.getFrame().setIconImage(getI);
+		hü.getLblBild().setIcon(new ImageIcon(profilBild));
+	}
+	
+	public void SeltenheitSetzen(int seltenIndex)
+	{
+		String[] seltenheiten = {"Gewöhnlich", "Ungewöhnlich", "Selten", "Episch", "Legendär", "Mystisch", "Geheim"};
+		
+		hü.getLblSeltenheit().setText(seltenheiten[seltenIndex]);
+		
+		if(seltenIndex == 0)
+		{
+			hü.getLblSeltenheit().setForeground(new Color(190, 190, 190));
+		}
+		else if(seltenIndex == 1)
+		{
+			hü.getLblSeltenheit().setForeground(new Color(0, 255, 127));
+		}
+		else if(seltenIndex == 2)
+		{
+			hü.getLblSeltenheit().setForeground(new Color(30, 144, 255));
+		}
+		else if(seltenIndex == 3)
+		{
+			hü.getLblSeltenheit().setForeground(new Color(191, 62, 255));
+		}
+		else if(seltenIndex == 4)
+		{
+			hü.getLblSeltenheit().setForeground(new Color(255, 215, 0));
+		}
+		else if(seltenIndex == 5)
+		{
+			hü.getLblSeltenheit().setForeground(new Color(255, 62, 150));
+		}
+		else if(seltenIndex == 6)
+		{
+			hü.getLblSeltenheit().setForeground(new Color(0, 255, 255));
+		}
 	}
 }

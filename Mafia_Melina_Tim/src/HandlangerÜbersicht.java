@@ -14,6 +14,9 @@ import javax.swing.text.html.ImageView;
 import javax.swing.text.Element;
 import java.awt.Toolkit;
 import javax.swing.ImageIcon;
+import javax.swing.JSlider;
+import javax.swing.JProgressBar;
+import java.awt.Color;
 
 public class HandlangerÜbersicht extends JFrame
 {
@@ -24,11 +27,14 @@ public class HandlangerÜbersicht extends JFrame
 
 	private Controller controller;
 	private JTextField textFieldName;
-	private JTextField textFieldHP;
-	private JTextField textFieldMaxHP;
-	private JLabel lblBackslash;
 	private JLabel lblSeltenheit;
 	private JLabel lblBild;
+	private JLabel lblHP;
+	private JLabel lblMaxHP;
+	private JLabel lblBackslash;
+	private JProgressBar progressBar;
+	private JLabel lblAngriff;
+	private JLabel lblNewLabel;
 
 	public HandlangerÜbersicht(Controller controller)
 	{
@@ -47,11 +53,14 @@ public class HandlangerÜbersicht extends JFrame
 		contentPane.setLayout(null);
 		contentPane.add(getListHandlanger());
 		contentPane.add(getTextFieldName());
-		contentPane.add(getTextFieldHP());
-		contentPane.add(getTextFieldMaxHP());
-		contentPane.add(getLblBackslash());
 		contentPane.add(getLblSeltenheit());
 		contentPane.add(getLblBild());
+		contentPane.add(getLblHP());
+		contentPane.add(getLblMaxHP());
+		contentPane.add(getLblBackslash());
+		contentPane.add(getProgressBar());
+		contentPane.add(getLblAngriff());
+		contentPane.add(getLblNewLabel());
 
 		setVisible(false);
 	}
@@ -84,49 +93,69 @@ public class HandlangerÜbersicht extends JFrame
 		return textFieldName;
 	}
 
-	protected JTextField getTextFieldHP()
-	{
-		if (textFieldHP == null) {
-			textFieldHP = new JTextField();
-			textFieldHP.setBounds(333, 62, 35, 20);
-			textFieldHP.setColumns(10);
-		}
-		return textFieldHP;
-	}
-
-	protected JTextField getTextFieldMaxHP()
-	{
-		if (textFieldMaxHP == null) {
-			textFieldMaxHP = new JTextField();
-			textFieldMaxHP.setBounds(389, 62, 35, 20);
-			textFieldMaxHP.setColumns(10);
-		}
-		return textFieldMaxHP;
-	}
-
-	protected JLabel getLblBackslash()
-	{
-		if (lblBackslash == null) {
-			lblBackslash = new JLabel("/");
-			lblBackslash.setBounds(378, 65, 35, 14);
-		}
-		return lblBackslash;
-	}
-
 	protected JLabel getLblSeltenheit()
 	{
 		if (lblSeltenheit == null) {
 			lblSeltenheit = new JLabel("");
-			lblSeltenheit.setBounds(349, 37, 46, 14);
+			lblSeltenheit.setHorizontalAlignment(SwingConstants.CENTER);
+			lblSeltenheit.setBounds(310, 39, 114, 14);
 		}
 		return lblSeltenheit;
 	}
 	protected JLabel getLblBild() {
 		if (lblBild == null) {
-			lblBild = new JLabel("New label");
-			lblBild.setIcon(new ImageIcon("H:\\Twitch-Logo.png"));
+			lblBild = new JLabel("Profilbild konnte nicht gefunden werden");
+			lblBild.setIcon(new ImageIcon("H:\\Default.png"));
 			lblBild.setBounds(200, 39, 100, 100);
 		}
 		return lblBild;
+	}
+	protected JLabel getLblHP() {
+		if (lblHP == null) {
+			lblHP = new JLabel("0");
+			lblHP.setBounds(310, 80, 46, 14);
+		}
+		return lblHP;
+	}
+	protected JLabel getLblMaxHP() {
+		if (lblMaxHP == null) {
+			lblMaxHP = new JLabel("100");
+			lblMaxHP.setHorizontalAlignment(SwingConstants.TRAILING);
+			lblMaxHP.setBounds(378, 80, 40, 14);
+		}
+		return lblMaxHP;
+	}
+	protected JLabel getLblBackslash() {
+		if (lblBackslash == null) {
+			lblBackslash = new JLabel("/");
+			lblBackslash.setHorizontalAlignment(SwingConstants.CENTER);
+			lblBackslash.setBounds(343, 80, 35, 14);
+		}
+		return lblBackslash;
+	}
+	protected JProgressBar getProgressBar() {
+		if (progressBar == null) {
+			progressBar = new JProgressBar();
+			progressBar.setForeground(new Color(255, 0, 0));
+			progressBar.setValue(50);
+			progressBar.setBounds(304, 64, 120, 14);
+		}
+		return progressBar;
+	}
+	protected JLabel getLblAngriff() {
+		if (lblAngriff == null) {
+			lblAngriff = new JLabel("Angriff:");
+			lblAngriff.setHorizontalAlignment(SwingConstants.TRAILING);
+			lblAngriff.setBounds(332, 105, 46, 14);
+		}
+		return lblAngriff;
+	}
+	protected JLabel getLblNewLabel() {
+		if (lblNewLabel == null) {
+			lblNewLabel = new JLabel("Verteidigung:");
+			lblNewLabel.setHorizontalAlignment(SwingConstants.TRAILING);
+			lblNewLabel.setBounds(308, 125, 70, 14);
+		}
+		return lblNewLabel;
 	}
 }
