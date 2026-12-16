@@ -31,7 +31,6 @@ public class Login
 	{
 		this.loginGUI = new LoginGUI(this);
 		
-		
 		salt = new byte[16];
 		verschlüsseltesPasswort = new byte[16];
 				
@@ -117,6 +116,17 @@ public class Login
 	{
 		try
 		{	
+//			File einzelnerOrdner = new File("Benutzerdaten");
+//			
+//			if(einzelnerOrdner.mkdir() == true)
+//			{
+//				System.out.println("Ordner wurde erstellt!");
+//			}
+//			else
+//			{
+//				System.out.println("Fehler");
+//			}
+//			
 			File einzelnerOrdner = new File("Benutzerdaten\\" + benutzername + "\\");
 			
 			if(einzelnerOrdner.mkdir() == true)
