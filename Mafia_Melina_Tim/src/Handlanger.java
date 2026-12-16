@@ -3,7 +3,6 @@ import java.util.ArrayList;
 public class Handlanger extends Figur
 {
 	private int seltenheit;
-	protected ArrayList<Item> inventarList = new ArrayList();
 
 	public Handlanger(int seltenheit, String name, String bild, int hp, int defense, int damage, int maxHp)
 	{
