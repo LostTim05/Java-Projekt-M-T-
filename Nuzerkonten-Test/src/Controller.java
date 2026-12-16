@@ -5,6 +5,11 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.util.Base64;
 
 import javax.swing.JOptionPane;
 
@@ -15,9 +20,34 @@ public class Controller
 	private BufferedReader in;
 	private BufferedWriter out;
 	
+	private SecureRandom random;
+	
+	private byte[] salt;
+	private byte[] verschlüsseltesPasswort;
+	
+	private MessageDigest md;
+	
 	public Controller()
 	{
 		this.login = new Login(this);
+		
+		
+		salt = new byte[16];
+		verschlüsseltesPasswort = new byte[16];
+				
+		try 
+		{
+			md = MessageDigest.getInstance("SHA-512");
+		}
+		catch (NoSuchAlgorithmException e) 
+		{
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		//random = new SecureRandom();
+		//random.nextBytes(salt);
+		//md.update(salt);
 	}
 	
 	public void LoginVersuch(String benutzername, String passwort)
@@ -41,22 +71,18 @@ public class Controller
 						while((zeile = in.readLine()) != null)
 						{
 							String[] anmeldeDaten = zeile.split(";");
-							String[] passwortVerschlüsselung = anmeldeDaten[1].split(",");
 							
-							anmeldeDaten[1] = "";
+							anmeldeDaten[1] = anmeldeDaten[1].trim();
 							
-							for(int i = 0; i < passwortVerschlüsselung.length; i++)
-							{
-								passwortVerschlüsselung[i] = String.valueOf(Integer.valueOf(passwortVerschlüsselung[i]) - 3);
+							byte[] stored = Base64.getDecoder().decode(anmeldeDaten[1]);
 							
-								anmeldeDaten[1] = anmeldeDaten[1] + passwortVerschlüsselung[i];
-							}
+							verschlüsseltesPasswort = md.digest(passwort.getBytes(StandardCharsets.UTF_8));
 							
-							if(anmeldeDaten[0].equals(benutzername) == true && anmeldeDaten[1].equals(passwort) == true)
+							if(anmeldeDaten[0].equals(benutzername) == true && MessageDigest.isEqual(verschlüsseltesPasswort, stored) == true)
 							{
 								JOptionPane.showMessageDialog(null, "Erfolgreich eingeloggt!");
 							}
-							else if(anmeldeDaten[0].equals(benutzername) == true && anmeldeDaten[1].equals(passwort) == false)
+							else if(anmeldeDaten[0].equals(benutzername) == true && MessageDigest.isEqual(verschlüsseltesPasswort, stored) == false)
 							{
 								login.getLblFehlermeldung().setText("Passwort ist falsch!");	
 							}
@@ -107,23 +133,9 @@ public class Controller
 				
 			try
 			{
-				String[] passwortVerschlüsselung = passwort.toString().split("");
-				passwort = "";
+				verschlüsseltesPasswort = md.digest(passwort.getBytes(StandardCharsets.UTF_8));
 				
-				for(int i = 0; i < passwortVerschlüsselung.length; i++)
-				{
-//					passwortVerschlüsselung[i].replace("[", "");
-//					passwortVerschlüsselung[i].replace("]", "");
-					passwortVerschlüsselung[i] = String.valueOf(Integer.valueOf(passwortVerschlüsselung[i]) + 3);
-					
-					passwort = passwort + passwortVerschlüsselung[i] + ",";
-				}
-				
-				//passwort = String.valueOf(Integer.parseInt(passwort) + 3);
-				
-				//passwort = passwortVerschlüsselung.toString();
-				
-				out.write(benutzername + ";" + passwort);
+				out.write(benutzername + ";" + Base64.getEncoder().encodeToString(verschlüsseltesPasswort));
 			}
 			catch(IOException e)
 			{
