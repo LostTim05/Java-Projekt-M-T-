@@ -87,8 +87,8 @@ public class Login extends JFrame
 			btnAnmelden.addActionListener(new ActionListener()
 			{
 				public void actionPerformed(ActionEvent e)
-				{
-					controller.LoginVersuch(getTextFieldBenutzername().getText(), getPasswordFieldPasswort().getPassword().toString());
+				{					
+					controller.LoginVersuch(getTextFieldBenutzername().getText(), String.valueOf(getPasswordFieldPasswort().getPassword()));
 				}
 			});
 			btnAnmelden.setBounds(173, 143, 100, 25);

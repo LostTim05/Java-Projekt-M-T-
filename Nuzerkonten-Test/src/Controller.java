@@ -22,7 +22,6 @@ public class Controller
 	
 	public void LoginVersuch(String benutzername, String passwort)
 	{
-		
 		if(benutzername.length() < 3)
 		{
 			login.getLblFehlermeldung().setText("Benutzername muss mindestens 3 Buchstaben haben!");
@@ -38,22 +37,18 @@ public class Controller
 					String zeile = null;
 					
 					try
-					{
+					{						
 						while((zeile = in.readLine()) != null)
 						{
 							String[] anmeldeDaten = zeile.split(";");
-							String[] passwortVerschlüsselung = anmeldeDaten[1].split("");
-							
-							System.out.println(passwort);
+							String[] passwortVerschlüsselung = anmeldeDaten[1].split(",");
 							
 							anmeldeDaten[1] = "";
 							
 							for(int i = 0; i < passwortVerschlüsselung.length; i++)
 							{
-//								passwortVerschlüsselung[i].replace("[", "");
-//								passwortVerschlüsselung[i].replace("]", "");
 								passwortVerschlüsselung[i] = String.valueOf(Integer.valueOf(passwortVerschlüsselung[i]) - 3);
-								
+							
 								anmeldeDaten[1] = anmeldeDaten[1] + passwortVerschlüsselung[i];
 							}
 							
@@ -121,7 +116,7 @@ public class Controller
 //					passwortVerschlüsselung[i].replace("]", "");
 					passwortVerschlüsselung[i] = String.valueOf(Integer.valueOf(passwortVerschlüsselung[i]) + 3);
 					
-					passwort = passwort + passwortVerschlüsselung[i];
+					passwort = passwort + passwortVerschlüsselung[i] + ",";
 				}
 				
 				//passwort = String.valueOf(Integer.parseInt(passwort) + 3);
