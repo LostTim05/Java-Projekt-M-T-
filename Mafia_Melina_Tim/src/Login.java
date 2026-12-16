@@ -22,6 +22,7 @@ public class Login
 	
 	private SecureRandom random;
 	
+//	private byte[] salt;
 	private byte[] verschlüsseltesPasswort;
 	
 	private MessageDigest md;
@@ -42,6 +43,7 @@ public class Login
 			e.printStackTrace();
 		}
 		
+		//salt = new byte[16];
 		//random = new SecureRandom();
 		//random.nextBytes(salt);
 		//md.update(salt);
