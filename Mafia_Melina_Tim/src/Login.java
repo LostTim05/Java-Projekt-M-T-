@@ -30,11 +30,7 @@ public class Login
 	public Login()
 	{
 		this.loginGUI = new LoginGUI(this);
-		
-<<<<<<< HEAD
-=======
-		salt = new byte[16];
->>>>>>> branch 'main' of https://github.com/LostTim05/Java-Projekt-M-T-.git
+		//salt = new byte[16];
 		verschlüsseltesPasswort = new byte[16];
 				
 		try 
