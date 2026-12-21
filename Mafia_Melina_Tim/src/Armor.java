@@ -3,7 +3,7 @@ public class Armor extends Item
 {
 	private int defense;
 
-	public Armor(String seltenheit, String name, int defense)
+	public Armor(int seltenheit, String name, int defense)
 	{
 		super(seltenheit, name);
 		this.defense = defense;

@@ -3,7 +3,7 @@ public class Waffe extends Item
 {
 	private int damage;
 
-	public Waffe(String seltenheit, String name, int damage)
+	public Waffe(int seltenheit, String name, int damage)
 	{
 		super(seltenheit, name);
 		this.damage = damage;

@@ -1,22 +1,22 @@
 
 public abstract class Item
 {
-	protected String seltenheit;
+	protected int seltenheit;
 	protected String name;
 	
-	public Item(String seltenheit, String name)
+	public Item(int seltenheit, String name)
 	{
 		super();
 		this.seltenheit = seltenheit;
 		this.name = name;
 	}
 
-	public String getSeltenheit()
+	public int getSeltenheit()
 	{
 		return seltenheit;
 	}
 
-	public void setSeltenheit(String seltenheit)
+	public void setSeltenheit(int seltenheit)
 	{
 		this.seltenheit = seltenheit;
 	}

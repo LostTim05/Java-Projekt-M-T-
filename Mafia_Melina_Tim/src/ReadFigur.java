@@ -13,7 +13,7 @@ public class ReadFigur
 		try
 		{
 			String zeile = null;
-			BufferedReader in = new BufferedReader(new FileReader("H:\\11. Klasse\\Java\\Projekt\\Handlanger.txt"));
+			BufferedReader in = new BufferedReader(new FileReader("src\\Handlanger.txt"));
 			
 			try
 			{
@@ -46,7 +46,7 @@ public class ReadFigur
 		try
 		{
 			String zeile = null;
-			BufferedReader in = new BufferedReader(new FileReader("H:\\11. Klasse\\Java\\Projekt\\Boss.txt"));
+			BufferedReader in = new BufferedReader(new FileReader("src\\Boss.txt"));
 			
 			try
 			{

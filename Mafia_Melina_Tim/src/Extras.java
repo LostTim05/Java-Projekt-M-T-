@@ -1,7 +1,7 @@
 
 public class Extras extends Item
 {
-	public Extras(String seltenheit, String name)
+	public Extras(int seltenheit, String name)
 	{
 		super(seltenheit, name);
 	}
