@@ -17,6 +17,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JSlider;
 import javax.swing.JProgressBar;
 import java.awt.Color;
+import javax.swing.JComboBox;
 
 public class HandlangerÜbersicht extends JFrame
 {
@@ -35,6 +36,12 @@ public class HandlangerÜbersicht extends JFrame
 	private JProgressBar progressBar;
 	private JLabel lblAngriff;
 	private JLabel lblNewLabel;
+	private JComboBox comboBox;
+	private JComboBox comboBox_1;
+	private JComboBox comboBox_2;
+	private JLabel lblItemBild_1;
+	private JLabel lblItemBild_2;
+	private JLabel lblItemBild_3;
 
 	public HandlangerÜbersicht(Controller controller)
 	{
@@ -46,7 +53,7 @@ public class HandlangerÜbersicht extends JFrame
 	private void initialize()
 	{
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
+		setBounds(100, 100, 450, 315);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -61,6 +68,12 @@ public class HandlangerÜbersicht extends JFrame
 		contentPane.add(getProgressBar());
 		contentPane.add(getLblAngriff());
 		contentPane.add(getLblNewLabel());
+		contentPane.add(getComboBox());
+		contentPane.add(getComboBox_1());
+		contentPane.add(getComboBox_2());
+		contentPane.add(getLblItemBild_1());
+		contentPane.add(getLblItemBild_2());
+		contentPane.add(getLblItemBild_3());
 
 		setVisible(false);
 	}
@@ -87,7 +100,7 @@ public class HandlangerÜbersicht extends JFrame
 			textFieldName = new JTextField();
 			textFieldName.setHorizontalAlignment(SwingConstants.CENTER);
 			textFieldName.setFont(new Font("Tahoma", Font.BOLD, 11));
-			textFieldName.setBounds(190, 8, 234, 20);
+			textFieldName.setBounds(190, 8, 235, 20);
 			textFieldName.setColumns(10);
 		}
 		return textFieldName;
@@ -157,5 +170,47 @@ public class HandlangerÜbersicht extends JFrame
 			lblNewLabel.setBounds(308, 125, 70, 14);
 		}
 		return lblNewLabel;
+	}
+	protected JComboBox getComboBox() {
+		if (comboBox == null) {
+			comboBox = new JComboBox();
+			comboBox.setBounds(190, 150, 75, 22);
+		}
+		return comboBox;
+	}
+	protected JComboBox getComboBox_1() {
+		if (comboBox_1 == null) {
+			comboBox_1 = new JComboBox();
+			comboBox_1.setBounds(350, 150, 75, 22);
+		}
+		return comboBox_1;
+	}
+	protected JComboBox getComboBox_2() {
+		if (comboBox_2 == null) {
+			comboBox_2 = new JComboBox();
+			comboBox_2.setBounds(270, 150, 75, 22);
+		}
+		return comboBox_2;
+	}
+	protected JLabel getLblItemBild_1() {
+		if (lblItemBild_1 == null) {
+			lblItemBild_1 = new JLabel("Item-Bild 1");
+			lblItemBild_1.setBounds(190, 183, 75, 75);
+		}
+		return lblItemBild_1;
+	}
+	protected JLabel getLblItemBild_2() {
+		if (lblItemBild_2 == null) {
+			lblItemBild_2 = new JLabel("Item-Bild 2");
+			lblItemBild_2.setBounds(270, 183, 75, 75);
+		}
+		return lblItemBild_2;
+	}
+	protected JLabel getLblItemBild_3() {
+		if (lblItemBild_3 == null) {
+			lblItemBild_3 = new JLabel("Item-Bild 3");
+			lblItemBild_3.setBounds(350, 183, 75, 75);
+		}
+		return lblItemBild_3;
 	}
 }
