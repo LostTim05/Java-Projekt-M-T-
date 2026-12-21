@@ -7,5 +7,6 @@
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="C:/Users/KunzMelina/Downloads/JFormDesigner-8.3.1-eclipse.zip"/>
+	<classpathentry kind="lib" path="C:/Users/KunzMelina/Downloads/FlatLaf-3.8.zip"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
