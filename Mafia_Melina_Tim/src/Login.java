@@ -22,7 +22,7 @@ public class Login
 	
 	private SecureRandom random;
 	
-	private byte[] salt;
+//	private byte[] salt;
 	private byte[] verschlüsseltesPasswort;
 	
 	private MessageDigest md;
@@ -31,8 +31,10 @@ public class Login
 	{
 		this.loginGUI = new LoginGUI(this);
 		
-		
+<<<<<<< HEAD
+=======
 		salt = new byte[16];
+>>>>>>> branch 'main' of https://github.com/LostTim05/Java-Projekt-M-T-.git
 		verschlüsseltesPasswort = new byte[16];
 				
 		try 
@@ -45,6 +47,7 @@ public class Login
 			e.printStackTrace();
 		}
 		
+		//salt = new byte[16];
 		//random = new SecureRandom();
 		//random.nextBytes(salt);
 		//md.update(salt);
@@ -117,6 +120,17 @@ public class Login
 	{
 		try
 		{	
+//			File einzelnerOrdner = new File("Benutzerdaten");
+//			
+//			if(einzelnerOrdner.mkdir() == true)
+//			{
+//				System.out.println("Ordner wurde erstellt!");
+//			}
+//			else
+//			{
+//				System.out.println("Fehler");
+//			}
+//			
 			File einzelnerOrdner = new File("Benutzerdaten\\" + benutzername + "\\");
 			
 			if(einzelnerOrdner.mkdir() == true)
