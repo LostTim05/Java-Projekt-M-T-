@@ -11,6 +11,7 @@ import java.awt.event.ActionEvent;
 import java.awt.Color;
 import javax.swing.SwingConstants;
 import javax.swing.JPasswordField;
+import java.awt.Component;
 
 public class LoginGUI extends JFrame
 {
