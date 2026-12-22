@@ -1,0 +1,14 @@
+Level; Team Name; Boss Name; Bild; HP; Defense; Damage; MaxHP; Boss Item; Besiegt
+1; The Goats; Herr Hemm; ""; 50; 25; 25; 50; Baby; false
+2; The Goats; Herr Müller; ""; 75; 30; 35; 75; Panda; false
+3; Java Dämon; Herr Mark; ""; 130; 75; 80; 130; Kein Java können; false
+4; Java Dämon; Herr Wolf; ""; 400; 150; 225; 400; Schneckentempo; false
+5; Informanten; Herr Hofmann; ""; 630; 240; 260; 630; Espresso Abhängigkeit; false
+6; Informanten; Frau Ehrmann; ""; 1200; 525; 535; 1200; Wandern; false
+7; Excel Meisterin; Frau Kriester; ""; 1700; 666; 688; 1700; Kekse; false
+8; SAP Spione; Frau Plonka; ""; 2200; 1200; 1255; 2200; Katzen; false
+9; SAP Spione; Herr Plonka; ""; 3500; 1700; 1790; 3500; Tochter; false
+10; C Powership; Herr Schmaus; ""; 8000; 4500; 4700; 8000; Undiagnoszitiertes ADHS; false
+11; C Powership; Herr Wirthmann; ""; 10000; 7500; 7800; 10000; Haargummi; false
+12; Evil Siblings; Tim; ""; 40000; 25000; 28000; 40000; Unstoppable Yapper; false
+13; Evil Siblings; Melina; ""; 50000; 35000; 38000; 50000; Kreativität; false
