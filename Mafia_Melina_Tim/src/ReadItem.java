@@ -4,12 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ReadItem
-{
-	private ArrayList<Waffe> WaffenList = new ArrayList<Waffe>();
-	private ArrayList<Armor> ArmorList = new ArrayList<Armor>();
-	private ArrayList<Extras> ExtrasList = new ArrayList<Extras>();
-	
-	public void ReadWaffe()
+{	
+	public void ReadWaffe(ArrayList<Waffe> WaffenList)
 	{
 		try
 		{
@@ -23,8 +19,6 @@ public class ReadItem
 				{
 					String[] split = zeile.split(";");
 					WaffenList.add(new Waffe(Integer.parseInt(split[0]), split[1], Integer.parseInt(split[2])));
-					
-					System.out.println(zeile);
 				}
 			}
 			catch (IOException ex)
@@ -42,7 +36,7 @@ public class ReadItem
 		}
 	}
 	
-	public void ReadArmor()
+	public void ReadArmor(ArrayList<Armor> ArmorList)
 	{
 		try
 		{
@@ -56,8 +50,6 @@ public class ReadItem
 				{
 					String[] split = zeile.split(";");
 					ArmorList.add(new Armor(Integer.parseInt(split[0]), split[1], Integer.parseInt(split[2])));
-					
-					System.out.println(zeile);
 				}
 			}
 			catch (IOException ex)
@@ -75,7 +67,7 @@ public class ReadItem
 		}
 	}
 	
-	public void ReadExtras()
+	public void ReadExtras(ArrayList<Extras> ExtrasList)
 	{
 		try
 		{
@@ -89,8 +81,6 @@ public class ReadItem
 				{
 					String[] split = zeile.split(";");
 					ExtrasList.add(new Extras(Integer.parseInt(split[0]), split[1]));
-					
-					System.out.println(zeile);
 				}
 			}
 			catch (IOException ex)

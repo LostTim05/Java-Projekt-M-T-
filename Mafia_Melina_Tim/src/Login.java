@@ -80,6 +80,7 @@ public class Login
 							if(anmeldeDaten[0].equals(benutzername) == true && MessageDigest.isEqual(verschlüsseltesPasswort, stored) == true)
 							{
 								JOptionPane.showMessageDialog(null, "Erfolgreich eingeloggt!");
+								loginGUI.setVisible(false);
 								new Controller();
 							}
 							else if(anmeldeDaten[0].equals(benutzername) == true && MessageDigest.isEqual(verschlüsseltesPasswort, stored) == false)

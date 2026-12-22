@@ -24,6 +24,7 @@ public class GUI extends JFrame
 	private JList listBoxBosse;
 	private JLabel lblBosse;
 	private JButton btnHandlangerÖffnen;
+	private JButton btnShopÖffnen;
 
 	public GUI(Controller controller)
 	{
@@ -44,6 +45,7 @@ public class GUI extends JFrame
 		contentPane.add(getListBoxBosse());
 		contentPane.add(getLblBosse());
 		contentPane.add(getBtnHandlangerÖffnen());
+		contentPane.add(getBtnShopÖffnen());
 
 		setVisible(true);
 	}
@@ -102,5 +104,12 @@ public class GUI extends JFrame
 			btnHandlangerÖffnen.setBounds(23, 11, 200, 70);
 		}
 		return btnHandlangerÖffnen;
+	}
+	protected JButton getBtnShopÖffnen() {
+		if (btnShopÖffnen == null) {
+			btnShopÖffnen = new JButton("<html>\r\n<center>Shop</center>\r\n<center>öffnen</center>\r\n</html>");
+			btnShopÖffnen.setBounds(23, 92, 200, 70);
+		}
+		return btnShopÖffnen;
 	}
 }
