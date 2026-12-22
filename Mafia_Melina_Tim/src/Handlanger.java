@@ -4,6 +4,10 @@ public class Handlanger extends Figur
 {
 	private int seltenheit;
 
+	public Handlanger()
+	{
+	}
+	
 	public Handlanger(int seltenheit, String name, String bild, int hp, int defense, int damage, int maxHp)
 	{
 		super(name, bild, hp, defense, damage, maxHp);

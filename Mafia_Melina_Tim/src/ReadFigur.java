@@ -3,12 +3,11 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
+//import com.sun.tools.javac.util.Convert;
+
 public class ReadFigur
 {
-	private ArrayList<Handlanger> HandlangerList = new ArrayList<Handlanger>();
-	private ArrayList<Boss> BossList = new ArrayList<Boss>();
-	
-	public void ReadHandlanger()
+	public void ReadHandlanger(ArrayList<Handlanger> HandlangerList)
 	{
 		try
 		{
@@ -20,8 +19,19 @@ public class ReadFigur
 				zeile = in.readLine();
 				while ((zeile = in.readLine()) != null)
 				{
+					Handlanger h = new Handlanger();
 					String[] split = zeile.split(";");
-					HandlangerList.add(new Handlanger(Integer.parseInt(split[0]), split[1], split[2], Integer.parseInt(split[3]), Integer.parseInt(split[4]), Integer.parseInt(split[5]), Integer.parseInt(split[6])));
+					
+					h.setSeltenheit(Integer.parseInt(split[0]));
+					h.setName(split[1]);
+					h.setBild(split[2]);
+					h.setHp(Integer.parseInt(split[3]));
+					h.setDefense(Integer.parseInt(split[4]));
+					h.setDamage(Integer.parseInt(split[5]));
+					h.setMaxHp(Integer.parseInt(split[6]));
+					
+					HandlangerList.add(h);
+//					HandlangerList.add(new Handlanger(Integer.parseInt(split[0]), split[1], split[2], Integer.parseInt(split[3]), Integer.parseInt(split[4]), Integer.parseInt(split[5]), Integer.parseInt(split[6])));
 					
 					System.out.println(zeile);
 				}
@@ -31,7 +41,7 @@ public class ReadFigur
 				System.out.println(ex.getMessage());
 			}
 			finally
-			{
+			{				
 				in.close();
 			}
 		}
@@ -41,7 +51,7 @@ public class ReadFigur
 		}
 	}
 	
-	public void ReadBoss()
+	public void ReadBoss(ArrayList<Boss> BossList)
 	{
 		try
 		{
@@ -53,8 +63,21 @@ public class ReadFigur
 				zeile = in.readLine();
 				while ((zeile = in.readLine()) != null)
 				{
+					Boss b = new Boss();
 					String[] split = zeile.split(";");
-					BossList.add(new Boss(Integer.parseInt(split[0]), split[1], split[2], split[3], Integer.parseInt(split[4]), Integer.parseInt(split[5]), Integer.parseInt(split[6]), Integer.parseInt(split[7]), split[8]));
+					
+					b.setLevel(Integer.parseInt(split[0]));
+					b.setTeam(split[1]);
+					b.setName(split[2]);
+					b.setBild(split[3]);
+					b.setHp(Integer.parseInt(split[4]));
+					b.setDefense(Integer.parseInt(split[5]));
+					b.setDamage(Integer.parseInt(split[6]));
+					b.setMaxHp(Integer.parseInt(split[7]));
+					b.setItem(split[8]);
+					
+					BossList.add(b);
+					//BossList.add(new Boss(Integer.parseInt(split[0]), split[1], split[2], split[3], Integer.parseInt(split[4]), Integer.parseInt(split[5]), Integer.parseInt(split[6]), Integer.parseInt(split[7]), split[8]));
 					
 					System.out.println(zeile);
 				}

@@ -5,6 +5,11 @@ public class Boss extends Figur
 	private int level;
 	private String team;
 	private String item;
+	
+	public Boss()
+	{
+		
+	}
 
 	public Boss(int level, String team, String name, String bild, int hp, int defense, int damage, int maxHp, String item)
 	{

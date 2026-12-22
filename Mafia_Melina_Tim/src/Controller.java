@@ -43,18 +43,20 @@ public class Controller
 	{
 		this.gui = new GUI(this);
 		this.hü = new HandlangerÜbersicht(this);
+
+		HandlangerUndBosseEinlesen();
 		
 		setzeModels();
-		
-		handlangerList.add(new Handlanger(0, "Herr Mark", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
-		handlangerList.add(new Handlanger(1, "Herr Wolf", "H:\\Twitch-Logo.png", 76, 10, 20, 125));
-		handlangerList.add(new Handlanger(2, "Tim", "H:\\Twitch-Logo.png", 150, 20, 25, 150));
-		handlangerList.add(new Handlanger(3, "Frau Schätzlein", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
-		handlangerList.add(new Handlanger(4, "Herr Wirthmann", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
-		handlangerList.add(new Handlanger(5, "Herr Plonka", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
-		handlangerList.add(new Handlanger(6, "Melina", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
-		
 		aktualisieren();
+		
+//		handlangerList.add(new Handlanger(0, "Herr Mark", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
+//		handlangerList.add(new Handlanger(1, "Herr Wolf", "H:\\Twitch-Logo.png", 76, 10, 20, 125));
+//		handlangerList.add(new Handlanger(2, "Tim", "H:\\Twitch-Logo.png", 150, 20, 25, 150));
+//		handlangerList.add(new Handlanger(3, "Frau Schätzlein", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
+//		handlangerList.add(new Handlanger(4, "Herr Wirthmann", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
+//		handlangerList.add(new Handlanger(5, "Herr Plonka", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
+//		handlangerList.add(new Handlanger(6, "Melina", "H:\\Twitch-Logo.png", 100, 100, 100, 100));
+		
 	}
 	
 	public void aktualisieren()
@@ -99,6 +101,14 @@ public class Controller
 		hü.getComboBoxWaffe().setModel(waffenComboBox);
 		hü.getComboBoxArmor().setModel(armorComboBox);
 		hü.getComboBoxExtra().setModel(extrasComboBox);
+	}
+	
+	public void HandlangerUndBosseEinlesen()
+	{
+		ReadFigur readFigur = new ReadFigur();
+		
+		readFigur.ReadHandlanger(handlangerList);
+		readFigur.ReadBoss(bossList);
 	}
 	
 	public void HandlangerÜbersichtÖffnen()

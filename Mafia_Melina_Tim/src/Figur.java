@@ -9,6 +9,11 @@ public abstract class Figur
 	protected int damage;
 	protected int maxHp;
 
+	public Figur()
+	{
+		
+	}
+	
 	public Figur(String name, String bild, int hp, int defense, int damage, int maxHp)
 	{
 		super();
