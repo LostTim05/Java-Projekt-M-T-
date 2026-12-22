@@ -31,9 +31,6 @@ public class ReadFigur
 					h.setMaxHp(Integer.parseInt(split[6]));
 					
 					HandlangerList.add(h);
-//					HandlangerList.add(new Handlanger(Integer.parseInt(split[0]), split[1], split[2], Integer.parseInt(split[3]), Integer.parseInt(split[4]), Integer.parseInt(split[5]), Integer.parseInt(split[6])));
-					
-					System.out.println(zeile);
 				}
 			}
 			catch (IOException ex)
@@ -77,9 +74,6 @@ public class ReadFigur
 					b.setItem(split[8]);
 					
 					BossList.add(b);
-					//BossList.add(new Boss(Integer.parseInt(split[0]), split[1], split[2], split[3], Integer.parseInt(split[4]), Integer.parseInt(split[5]), Integer.parseInt(split[6]), Integer.parseInt(split[7]), split[8]));
-					
-					System.out.println(zeile);
 				}
 			}
 			catch (IOException ex)

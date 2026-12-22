@@ -130,6 +130,9 @@ public class Controller
 		hü.getLblHP().setText(String.valueOf(h.getHp()));
 		hü.getLblMaxHP().setText(String.valueOf(h.getMaxHp()));
 		
+		hü.getLblAngriffBasis().setText(String.valueOf(h.getDamage()));
+		hü.getLblVerteidigungBasis().setText(String.valueOf(h.getDefense()));
+		
 		hü.getLblBild().setIcon(new ImageIcon(profilBild));
 	}
 	

@@ -1,13 +1,13 @@
 Seltenheit;Handlangername;Bild;HP;Defense;Damage;MaxHP;ImBesitz
 0;Marlon Seitz;src\\Bilder\\Default.png;50;25;25;50;false
 0;Lars Oftring;src\\Bilder\\Default.png;50;25;25;50;false
-0;Hakim;src\\Bilder\\Default.png;50;25;25;100;false
+0;Hakim;src\\Bilder\\Default.png;50;25;25;50;false
 1;Matteo Schöpf;src\\Bilder\\Default.png;100;45;50;100;false
 1;Marian Willms;src\\Bilder\\Default.png;100;45;50;100;false
 2;Luca Putz;src\\Bilder\\Default.png;150;50;75;150;false
 2;Ahmad Tawakul;src\\Bilder\\Default.png;150;50;75;150;false
 3;Jaroslav Kurnakin;src\\Bilder\\Default.png;200;75;100;200;false
-3;Yehor Zhernovyi;src\\Bilder\\Default.png;200;75;100;252000;false
+3;Yehor Zhernovyi;src\\Bilder\\Default.png;200;75;100;200;false
 4;Jan Eichwald;src\\Bilder\\Default.png;250;100;125;250;false
 4;Bogdan Bujoran;src\\Bilder\\Default.png;250;100;125;250;false
 5;Maximilian Wehner;src\\Bilder\\Default.png;300;125;150;300;false
