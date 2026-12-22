@@ -1,31 +1,31 @@
-Seltenheit; Itemname; Defense
-0; Langweilige Stoffweste; 1
-1; Lederjacke; 2
-1; Schusssichere Weste; 3
-2; Staub Schutzhaube; 3
-2; Regenmantel; 4
-2; Trenchcoat; 4
-3; Maßgeschneiderter Smoker; 5
-3; Taucher Ausrüstung; 7
-3; Goldgestreifter Anzug; 7
-3; Robe des Bosses; 8
-3; Winterpalast Brustplatte; 10
-4; Schatten Anzug; 10
-4; Goldgravierte Brustplatte; 12
-4; Disco Anzug; 13
-4; Tresorstahl Mantel; 15
-4; Patriarch Brustplatte; 17
-4; Mumien Anzug; 17
-4; Konfetti Smoking; 18
-5; Batmans Mantel; 19
-5; Obsidian Schutzweste; 20
-5; Vampir Mantel; 22
-5; Der Unantastbare Anzug; 23
-5; Meteoriten Mantel; 24
-5; Diamanten Mantel; 25
-5; Sonnen Mantel; 26
-5; Phantom Exoskelett; 27
-5; Mitternachtsrobe; 28
-6; Tims Schützenverein Zipper; 100
-6; Melina Ziegelstein Handyhülle; 100
-6; White Monster Energy; 1000000
+Seltenheit;Itemname;Defense
+0;Langweilige Stoffweste;1
+1;Lederjacke;2
+1;Schusssichere Weste;3
+2;Staub Schutzhaube;3
+2;Regenmantel;4
+2;Trenchcoat;4
+3;Maßgeschneiderter Smoker;5
+3;Taucher Ausrüstung;7
+3;Goldgestreifter Anzug;7
+3;Robe des Bosses;8
+3;Winterpalast Brustplatte;10
+4;Schatten Anzug;10
+4;Goldgravierte Brustplatte;12
+4;Disco Anzug;13
+4;Tresorstahl Mantel;15
+4;Patriarch Brustplatte;17
+4;Mumien Anzug;17
+4;Konfetti Smoking;18
+5;Batmans Mantel;19
+5;Obsidian Schutzweste;20
+5;Vampir Mantel;22
+5;Der Unantastbare Anzug;23
+5;Meteoriten Mantel;24
+5;Diamanten Mantel;25
+5;Sonnen Mantel;26
+5;Phantom Exoskelett;27
+5;Mitternachtsrobe;28
+6;Tims Schützenverein Zipper;100
+6;Melina Ziegelstein Handyhülle;100
+6;White Monster Energy;1000000

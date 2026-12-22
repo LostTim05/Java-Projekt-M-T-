@@ -1,45 +1,45 @@
-Seltenheit; Itemname; Damage
-0; Schlagstock; 1
-0; Abflussrohr; 2
-0; Taschenmesser; 2
-0; Messer; 3
-0; Schlagring; 3
-1; Glasschneider; 3
-1; Dolch; 3
-1; Keule; 4
-1; Brechstange; 4
-2; Spitzhacke; 5
-2; Schwert; 5
-2; Machete; 5
-2; Pistole; 6
-3; Säbel; 8
-3; Harpune; 8
-3; Lanze; 9
-3; Haken-Schwerter; 10
-3; Axt; 10
-3; Revolver; 11
-3; Schrotflinte; 12
-3; Hellebarde; 12
-4; Goldene Lanze; 15
-4; Vorschlaghammer; 17
-4; Klinge des Untoten; 18
-4; Perlenpistolen; 19
-4; Zwillingspistolen; 20
-5; Sniper Rifle; 22
-5; Mitternachts Gewehr; 23
-5; Finsternis Langgewehr; 23
-5; Säbel des Blutes; 25
-6; Gummiente; 27
-6; Sense des Sensenmannes; 30
-6; Sonnen Lanze; 30
-6; Überdimensionaler Lollipop; 35
-6; Marlons Rose; 100
-6; Marlons Laptoptasche; 100
-6; IuK Hausarbeit; 100
-6; Java Projekt; 100
-6; Sonic Screwdriver; 150
-6; Haarschnitt der Freundin; 200
-6; Herr Weißenseels Fitness-Test; 1000000
-6; Schmausi; 1000000
-6; Herr Wirthmanns IuK Schulaufgabe; 0
-6; Fuß benutzen beim Volleyball; -100
+Seltenheit;Itemname;Damage
+0;Schlagstock;1
+0;Abflussrohr;2
+0;Taschenmesser;2
+0;Messer;3
+0;Schlagring;3
+1;Glasschneider;3
+1;Dolch;3
+1;Keule;4
+1;Brechstange;4
+2;Spitzhacke;5
+2;Schwert;5
+2;Machete;5
+2;Pistole;6
+3;Säbel;8
+3;Harpune;8
+3;Lanze;9
+3;Haken-Schwerter;10
+3;Axt;10
+3;Revolver;11
+3;Schrotflinte;12
+3;Hellebarde;12
+4;Goldene Lanze;15
+4;Vorschlaghammer;17
+4;Klinge des Untoten;18
+4;Perlenpistolen;19
+4;Zwillingspistolen;20
+5;Sniper Rifle;22
+5;Mitternachts Gewehr;23
+5;Finsternis Langgewehr;23
+5;Säbel des Blutes;25
+6;Gummiente;27
+6;Sense des Sensenmannes;30
+6;Sonnen Lanze;30
+6;Überdimensionaler Lollipop;35
+6;Marlons Rose;100
+6;Marlons Laptoptasche;100
+6;IuK Hausarbeit;100
+6;Java Projekt;100
+6;Sonic Screwdriver;150
+6;Haarschnitt der Freundin;200
+6;Herr Weißenseels Fitness-Test;1000000
+6;Schmausi;1000000
+6;Herr Wirthmanns IuK Schulaufgabe;0
+6;Fuß benutzen beim Volleyball;-100

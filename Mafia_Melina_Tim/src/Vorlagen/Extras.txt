@@ -1,9 +1,9 @@
-Seltenheit; Itemname
-0; Pflaster
-1; Holz Schild
-2; Verbände
-3; Kleines Verbandskasten
-4; Großes Verbandskasten
-5; Robustes Schild
-6; Goldener Apfel
-6; Heiltrank
+Seltenheit;Itemname
+0;Pflaster
+1;Holz Schild
+2;Verbände
+3;Kleines Verbandskasten
+4;Großes Verbandskasten
+5;Robustes Schild
+6;Goldener Apfel
+6;Heiltrank
