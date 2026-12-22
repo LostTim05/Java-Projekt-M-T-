@@ -1,0 +1,17 @@
+Seltenheit; Handlangername; Bild; HP; Defense; Damage; MaxHP; Im Besitz
+0; Marlon Seitz; ""; 50; 25; 25; 50; false
+0; Lars Oftring; ""; 50; 25; 25; 50; false
+0; Hakim; ""; 50; 25; 25; 100; false
+1; Matteo Schöpf; ""; 100; 45; 50; 100; false
+1; Marian Willms; ""; 100; 45; 50; 100; false
+2; Luca Putz; ""; 150; 50; 75; 150; false
+2; Ahmad Tawakul; ""; 150; 50; 75; 150; false
+3; Jaroslav Kurnakin; ""; 200; 75; 100; 200; false
+3; Yehor Zhernovyi; ""; 200; 75; 100; 252000; false
+4; Jan Eichwald; ""; 250; 100; 125; 250; false
+4; Bogdan Bujoran; ""; 250; 100; 125; 250; false
+5; Maximilian Wehner; ""; 300; 125; 150; 300; false
+5; Marcy Schreck; ""; 300; 125; 150; 300; false
+6; Ramon Aaron Wölfel; ""; 400; 175; 200; 400; false
+6; Avel Punzmann; ""; 400; 175; 200; 400; false
+6; Hermann Reinhardt; ""; 400; 175; 200; 400; false
