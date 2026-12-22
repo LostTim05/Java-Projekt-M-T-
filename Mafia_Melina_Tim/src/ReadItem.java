@@ -14,7 +14,7 @@ public class ReadItem
 		try
 		{
 			String zeile = null;
-			BufferedReader in = new BufferedReader(new FileReader("src\\Waffen.txt"));
+			BufferedReader in = new BufferedReader(new FileReader("src\\Vorlagen\\Waffen.txt"));
 			
 			try
 			{
@@ -47,7 +47,7 @@ public class ReadItem
 		try
 		{
 			String zeile = null;
-			BufferedReader in = new BufferedReader(new FileReader("src\\Armor.txt"));
+			BufferedReader in = new BufferedReader(new FileReader("src\\Vorlagen\\Armor.txt"));
 			
 			try
 			{
@@ -80,7 +80,7 @@ public class ReadItem
 		try
 		{
 			String zeile = null;
-			BufferedReader in = new BufferedReader(new FileReader("src\\Extras.txt"));
+			BufferedReader in = new BufferedReader(new FileReader("src\\Vorlagen\\Extras.txt"));
 			
 			try
 			{
