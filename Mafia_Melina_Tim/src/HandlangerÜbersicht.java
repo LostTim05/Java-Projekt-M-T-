@@ -18,6 +18,8 @@ import javax.swing.JSlider;
 import javax.swing.JProgressBar;
 import java.awt.Color;
 import javax.swing.JComboBox;
+import javax.swing.UIManager;
+import javax.swing.border.TitledBorder;
 
 public class HandlangerÜbersicht extends JFrame
 {
@@ -35,13 +37,24 @@ public class HandlangerÜbersicht extends JFrame
 	private JLabel lblBackslash;
 	private JProgressBar progressBar;
 	private JLabel lblAngriff;
-	private JLabel lblNewLabel;
-	private JComboBox comboBox;
-	private JComboBox comboBox_1;
-	private JComboBox comboBox_2;
-	private JLabel lblItemBild_1;
-	private JLabel lblItemBild_2;
-	private JLabel lblItemBild_3;
+	private JLabel lblVerteidigung;
+	private JComboBox comboBoxWaffe;
+	private JComboBox comboBoxArmor;
+	private JComboBox comboBoxExtra;
+	private JLabel lblItemBild_Waffe;
+	private JLabel lblItemBild_Armor;
+	private JLabel lblItemBild_Extra;
+	private JLabel lblAngriffBasis;
+	private JLabel lblVerteidigungBasis;
+	private JLabel lblAngriffItem;
+	private JLabel lblAngriffItem_Wert;
+	private JLabel lblVerteidigungItem;
+	private JLabel lblVerteidigungItem_Wert;
+	private JLabel lblExtraItem;
+	private JLabel lblExtraItem_Wert;
+	private JPanel panelWaffe;
+	private JPanel panelArmor;
+	private JPanel panelExtra;
 
 	public HandlangerÜbersicht(Controller controller)
 	{
@@ -53,7 +66,7 @@ public class HandlangerÜbersicht extends JFrame
 	private void initialize()
 	{
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 450, 315);
+		setBounds(100, 100, 560, 375);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -67,13 +80,12 @@ public class HandlangerÜbersicht extends JFrame
 		contentPane.add(getLblBackslash());
 		contentPane.add(getProgressBar());
 		contentPane.add(getLblAngriff());
-		contentPane.add(getLblNewLabel());
-		contentPane.add(getComboBox());
-		contentPane.add(getComboBox_1());
-		contentPane.add(getComboBox_2());
-		contentPane.add(getLblItemBild_1());
-		contentPane.add(getLblItemBild_2());
-		contentPane.add(getLblItemBild_3());
+		contentPane.add(getLblVerteidigung());
+		contentPane.add(getPanelWaffe());
+		contentPane.add(getPanelExtra());
+		contentPane.add(getPanelArmor());
+		contentPane.add(getLblAngriffBasis());
+		contentPane.add(getLblVerteidigungBasis());
 
 		setVisible(false);
 	}
@@ -89,7 +101,7 @@ public class HandlangerÜbersicht extends JFrame
 					controller.HandlangerAnzeigen((Handlanger)getListHandlanger().getSelectedValue());
 				}
 			});
-			listHandlanger.setBounds(10, 10, 170, 240);
+			listHandlanger.setBounds(10, 10, 170, 320);
 		}
 		return listHandlanger;
 	}
@@ -100,7 +112,7 @@ public class HandlangerÜbersicht extends JFrame
 			textFieldName = new JTextField();
 			textFieldName.setHorizontalAlignment(SwingConstants.CENTER);
 			textFieldName.setFont(new Font("Tahoma", Font.BOLD, 11));
-			textFieldName.setBounds(190, 8, 235, 20);
+			textFieldName.setBounds(190, 8, 345, 20);
 			textFieldName.setColumns(10);
 		}
 		return textFieldName;
@@ -111,7 +123,7 @@ public class HandlangerÜbersicht extends JFrame
 		if (lblSeltenheit == null) {
 			lblSeltenheit = new JLabel("");
 			lblSeltenheit.setHorizontalAlignment(SwingConstants.CENTER);
-			lblSeltenheit.setBounds(310, 39, 114, 14);
+			lblSeltenheit.setBounds(300, 39, 235, 14);
 		}
 		return lblSeltenheit;
 	}
@@ -119,14 +131,14 @@ public class HandlangerÜbersicht extends JFrame
 		if (lblBild == null) {
 			lblBild = new JLabel("Profilbild konnte nicht gefunden werden");
 			lblBild.setIcon(new ImageIcon("H:\\Default.png"));
-			lblBild.setBounds(200, 39, 100, 100);
+			lblBild.setBounds(200, 40, 100, 100);
 		}
 		return lblBild;
 	}
 	protected JLabel getLblHP() {
 		if (lblHP == null) {
 			lblHP = new JLabel("0");
-			lblHP.setBounds(310, 80, 46, 14);
+			lblHP.setBounds(375, 85, 45, 15);
 		}
 		return lblHP;
 	}
@@ -134,7 +146,7 @@ public class HandlangerÜbersicht extends JFrame
 		if (lblMaxHP == null) {
 			lblMaxHP = new JLabel("100");
 			lblMaxHP.setHorizontalAlignment(SwingConstants.TRAILING);
-			lblMaxHP.setBounds(378, 80, 40, 14);
+			lblMaxHP.setBounds(445, 85, 40, 15);
 		}
 		return lblMaxHP;
 	}
@@ -142,7 +154,7 @@ public class HandlangerÜbersicht extends JFrame
 		if (lblBackslash == null) {
 			lblBackslash = new JLabel("/");
 			lblBackslash.setHorizontalAlignment(SwingConstants.CENTER);
-			lblBackslash.setBounds(343, 80, 35, 14);
+			lblBackslash.setBounds(410, 85, 35, 14);
 		}
 		return lblBackslash;
 	}
@@ -151,7 +163,7 @@ public class HandlangerÜbersicht extends JFrame
 			progressBar = new JProgressBar();
 			progressBar.setForeground(new Color(255, 0, 0));
 			progressBar.setValue(50);
-			progressBar.setBounds(304, 64, 120, 14);
+			progressBar.setBounds(370, 65, 120, 14);
 		}
 		return progressBar;
 	}
@@ -159,58 +171,156 @@ public class HandlangerÜbersicht extends JFrame
 		if (lblAngriff == null) {
 			lblAngriff = new JLabel("Angriff:");
 			lblAngriff.setHorizontalAlignment(SwingConstants.TRAILING);
-			lblAngriff.setBounds(332, 105, 46, 14);
+			lblAngriff.setBounds(310, 105, 100, 15);
 		}
 		return lblAngriff;
 	}
-	protected JLabel getLblNewLabel() {
-		if (lblNewLabel == null) {
-			lblNewLabel = new JLabel("Verteidigung:");
-			lblNewLabel.setHorizontalAlignment(SwingConstants.TRAILING);
-			lblNewLabel.setBounds(308, 125, 70, 14);
+	protected JLabel getLblVerteidigung() {
+		if (lblVerteidigung == null) {
+			lblVerteidigung = new JLabel("Verteidigung:");
+			lblVerteidigung.setHorizontalAlignment(SwingConstants.TRAILING);
+			lblVerteidigung.setBounds(310, 125, 100, 15);
 		}
-		return lblNewLabel;
+		return lblVerteidigung;
 	}
-	protected JComboBox getComboBox() {
-		if (comboBox == null) {
-			comboBox = new JComboBox();
-			comboBox.setBounds(190, 150, 75, 22);
+	protected JComboBox getComboBoxWaffe() {
+		if (comboBoxWaffe == null) {
+			comboBoxWaffe = new JComboBox();
+			comboBoxWaffe.setBounds(5, 15, 95, 22);
 		}
-		return comboBox;
+		return comboBoxWaffe;
 	}
-	protected JComboBox getComboBox_1() {
-		if (comboBox_1 == null) {
-			comboBox_1 = new JComboBox();
-			comboBox_1.setBounds(350, 150, 75, 22);
+	protected JComboBox getComboBoxArmor() {
+		if (comboBoxArmor == null) {
+			comboBoxArmor = new JComboBox();
+			comboBoxArmor.setBounds(5, 15, 95, 22);
 		}
-		return comboBox_1;
+		return comboBoxArmor;
 	}
-	protected JComboBox getComboBox_2() {
-		if (comboBox_2 == null) {
-			comboBox_2 = new JComboBox();
-			comboBox_2.setBounds(270, 150, 75, 22);
+	protected JComboBox getComboBoxExtra() {
+		if (comboBoxExtra == null) {
+			comboBoxExtra = new JComboBox();
+			comboBoxExtra.setBounds(5, 15, 95, 22);
 		}
-		return comboBox_2;
+		return comboBoxExtra;
 	}
-	protected JLabel getLblItemBild_1() {
-		if (lblItemBild_1 == null) {
-			lblItemBild_1 = new JLabel("Item-Bild 1");
-			lblItemBild_1.setBounds(190, 183, 75, 75);
+	protected JLabel getLblItemBild_Waffe() {
+		if (lblItemBild_Waffe == null) {
+			lblItemBild_Waffe = new JLabel("Item-Bild Waffe");
+			lblItemBild_Waffe.setBounds(5, 80, 95, 95);
+			lblItemBild_Waffe.setBorder(UIManager.getBorder("List.focusCellHighlightBorder"));
 		}
-		return lblItemBild_1;
+		return lblItemBild_Waffe;
 	}
-	protected JLabel getLblItemBild_2() {
-		if (lblItemBild_2 == null) {
-			lblItemBild_2 = new JLabel("Item-Bild 2");
-			lblItemBild_2.setBounds(270, 183, 75, 75);
+	protected JLabel getLblItemBild_Armor() {
+		if (lblItemBild_Armor == null) {
+			lblItemBild_Armor = new JLabel("Item-Bild Rüstung");
+			lblItemBild_Armor.setBounds(5, 80, 95, 95);
+			lblItemBild_Armor.setBorder(UIManager.getBorder("List.focusCellHighlightBorder"));
 		}
-		return lblItemBild_2;
+		return lblItemBild_Armor;
 	}
-	protected JLabel getLblItemBild_3() {
-		if (lblItemBild_3 == null) {
-			lblItemBild_3 = new JLabel("Item-Bild 3");
-			lblItemBild_3.setBounds(350, 183, 75, 75);
+	protected JLabel getLblItemBild_Extra() {
+		if (lblItemBild_Extra == null) {
+			lblItemBild_Extra = new JLabel("Item-Bild Extra");
+			lblItemBild_Extra.setBounds(5, 80, 95, 95);
+			lblItemBild_Extra.setBorder(UIManager.getBorder("List.focusCellHighlightBorder"));
 		}
-		return lblItemBild_3;
+		return lblItemBild_Extra;
+	}
+	protected JLabel getLblAngriffBasis() {
+		if (lblAngriffBasis == null) {
+			lblAngriffBasis = new JLabel("0");
+			lblAngriffBasis.setBounds(415, 105, 45, 15);
+		}
+		return lblAngriffBasis;
+	}
+	protected JLabel getLblVerteidigungBasis() {
+		if (lblVerteidigungBasis == null) {
+			lblVerteidigungBasis = new JLabel("0");
+			lblVerteidigungBasis.setBounds(415, 125, 45, 15);
+		}
+		return lblVerteidigungBasis;
+	}
+	protected JLabel getLblAngriffItem() {
+		if (lblAngriffItem == null) {
+			lblAngriffItem = new JLabel("Angriff:");
+			lblAngriffItem.setBounds(5, 45, 46, 14);
+		}
+		return lblAngriffItem;
+	}
+	protected JLabel getLblAngriffItem_Wert() {
+		if (lblAngriffItem_Wert == null) {
+			lblAngriffItem_Wert = new JLabel("+   0");
+			lblAngriffItem_Wert.setBounds(5, 65, 46, 14);
+		}
+		return lblAngriffItem_Wert;
+	}
+	protected JLabel getLblVerteidigungItem() {
+		if (lblVerteidigungItem == null) {
+			lblVerteidigungItem = new JLabel("Verteidigung:");
+			lblVerteidigungItem.setBounds(5, 45, 95, 14);
+		}
+		return lblVerteidigungItem;
+	}
+	protected JLabel getLblVerteidigungItem_Wert() {
+		if (lblVerteidigungItem_Wert == null) {
+			lblVerteidigungItem_Wert = new JLabel("+   0");
+			lblVerteidigungItem_Wert.setBounds(5, 65, 46, 14);
+		}
+		return lblVerteidigungItem_Wert;
+	}
+	protected JLabel getLblExtraItem() {
+		if (lblExtraItem == null) {
+			lblExtraItem = new JLabel("Heilung:");
+			lblExtraItem.setBounds(5, 45, 46, 14);
+		}
+		return lblExtraItem;
+	}
+	protected JLabel getLblExtraItem_Wert() {
+		if (lblExtraItem_Wert == null) {
+			lblExtraItem_Wert = new JLabel("+   0");
+			lblExtraItem_Wert.setBounds(5, 65, 46, 14);
+		}
+		return lblExtraItem_Wert;
+	}
+	protected JPanel getPanelWaffe() {
+		if (panelWaffe == null) {
+			panelWaffe = new JPanel();
+			panelWaffe.setBorder(new TitledBorder(null, "Waffe", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+			panelWaffe.setBounds(190, 150, 110, 180);
+			panelWaffe.setLayout(null);
+			panelWaffe.add(getComboBoxWaffe());
+			panelWaffe.add(getLblItemBild_Waffe());
+			panelWaffe.add(getLblAngriffItem());
+			panelWaffe.add(getLblAngriffItem_Wert());
+		}
+		return panelWaffe;
+	}
+	protected JPanel getPanelArmor() {
+		if (panelArmor == null) {
+			panelArmor = new JPanel();
+			panelArmor.setBorder(new TitledBorder(null, "Rüstung", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+			panelArmor.setBounds(310, 150, 110, 180);
+			panelArmor.setLayout(null);
+			panelArmor.add(getComboBoxExtra());
+			panelArmor.add(getLblItemBild_Armor());
+			panelArmor.add(getLblVerteidigungItem());
+			panelArmor.add(getLblVerteidigungItem_Wert());
+		}
+		return panelArmor;
+	}
+	protected JPanel getPanelExtra() {
+		if (panelExtra == null) {
+			panelExtra = new JPanel();
+			panelExtra.setBorder(new TitledBorder(null, "Heilung", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+			panelExtra.setBounds(430, 150, 110, 180);
+			panelExtra.setLayout(null);
+			panelExtra.add(getComboBoxArmor());
+			panelExtra.add(getLblItemBild_Extra());
+			panelExtra.add(getLblExtraItem());
+			panelExtra.add(getLblExtraItem_Wert());
+		}
+		return panelExtra;
 	}
 }

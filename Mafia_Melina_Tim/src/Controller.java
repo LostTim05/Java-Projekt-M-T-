@@ -25,8 +25,16 @@ public class Controller
 	private DefaultListModel<Handlanger> handlangerListBox = new DefaultListModel();
 	private DefaultListModel<Boss> bossListBox = new DefaultListModel();
 	
+	private DefaultComboBoxModel<Waffe> waffenComboBox = new DefaultComboBoxModel();
+	private DefaultComboBoxModel<Armor> armorComboBox = new DefaultComboBoxModel();
+	private DefaultComboBoxModel<Extras> extrasComboBox = new DefaultComboBoxModel();
+	
 	private ArrayList<Handlanger> handlangerList = new ArrayList();
 	private ArrayList<Boss> bossList = new ArrayList();
+	
+	private ArrayList<Waffe> waffeList = new ArrayList();
+	private ArrayList<Armor> armorList = new ArrayList();
+	private ArrayList<Extras> extrasList = new ArrayList();
 	
 	private GUI gui;
 	private HandlangerÜbersicht hü;
@@ -60,6 +68,21 @@ public class Controller
 		{
 			bossListBox.addElement(b);
 		}
+		
+		for(Waffe w : waffeList)
+		{
+			waffenComboBox.addElement(w);
+		}
+		
+		for(Armor a : armorList)
+		{
+			armorComboBox.addElement(a);
+		}
+		
+		for(Extras e : extrasList)
+		{
+			extrasComboBox.addElement(e);
+		}
 	}
 	
 	public void setzeModels()
@@ -72,6 +95,10 @@ public class Controller
 		gui.getListBoxBosse().setModel(bossListBox);
 
 		hü.getListHandlanger().setModel(handlangerListBox);
+		
+		hü.getComboBoxWaffe().setModel(waffenComboBox);
+		hü.getComboBoxArmor().setModel(armorComboBox);
+		hü.getComboBoxExtra().setModel(extrasComboBox);
 	}
 	
 	public void HandlangerÜbersichtÖffnen()

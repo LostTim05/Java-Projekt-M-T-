@@ -34,6 +34,6 @@ public abstract class Item
 	@Override
 	public String toString()
 	{
-		return name + "\n" + seltenheit;
+		return name;
 	}
 }

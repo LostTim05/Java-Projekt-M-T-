@@ -5,10 +5,4 @@ public class Extras extends Item
 	{
 		super(seltenheit, name);
 	}
-
-	@Override
-	public String toString()
-	{
-		return name;
-	}
 }
